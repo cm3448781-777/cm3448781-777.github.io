@@ -1,10 +1,10 @@
 /* 도선당 청운아씨 · 루비 비서실 — 가벼운 오프라인 캐시 */
-var CACHE = "ruby-office-v2";
+var CACHE = "ruby-office-v3";
 var ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./room-map.webp",
+  "./room-map.webp?v=2",
   "./icon-192.png",
   "./icon-512.png"
 ];
