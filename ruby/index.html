@@ -548,7 +548,7 @@ body::after{
           <button class="tile" data-goto="routine" data-scroll="sec-booking" style="--tint:#F7EBD4;--tone:#C08A28">
             <span class="tile-ic"><svg class="ic"><use href="#i-tea"/></svg></span>
             <span class="tile-label">예약·상담</span>
-            <span class="tile-count">3<small>곳</small></span>
+            <span class="tile-count">3<small>개</small></span>
           </button>
           <button class="tile" data-goto="routine" data-scroll="sec-routine" style="--tint:#F5E4DB;--tone:#BB7458">
             <span class="tile-ic"><svg class="ic"><use href="#i-bell"/></svg></span>
@@ -911,16 +911,16 @@ body::after{
     if(!opts || opts.hash !== false){
       history.replaceState(null, "", "#" + view);
     }
-    window.scrollTo({top:0, behavior:(opts && opts.instant) ? "auto" : "smooth"});
     if(scrollId){
-      setTimeout(function(){
+      requestAnimationFrame(function(){
         var t = document.getElementById(scrollId);
-        if(t){
-          var y = t.getBoundingClientRect().top + window.pageYOffset - 16;
-          window.scrollTo({top:y, behavior:"smooth"});
-          t.animate([{boxShadow:"0 0 0 0 rgba(201,169,106,0)"},{boxShadow:"0 0 0 4px rgba(201,169,106,.28)"},{boxShadow:"0 0 0 0 rgba(201,169,106,0)"}],{duration:1200,easing:"ease-out"});
-        }
-      }, 90);
+        if(!t) return;
+        var y = t.getBoundingClientRect().top + window.pageYOffset - 14;
+        window.scrollTo({top:Math.max(0,y), behavior:(opts && opts.instant) ? "auto" : "smooth"});
+        t.animate([{boxShadow:"0 0 0 0 rgba(201,169,106,0)"},{boxShadow:"0 0 0 4px rgba(201,169,106,.28)"},{boxShadow:"0 0 0 0 rgba(201,169,106,0)"}],{duration:1200,easing:"ease-out"});
+      });
+    } else {
+      window.scrollTo({top:0, behavior:(opts && opts.instant) ? "auto" : "smooth"});
     }
   }
   $$("[data-goto]").forEach(function(el){
