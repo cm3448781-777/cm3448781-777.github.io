@@ -67,7 +67,8 @@ body::after{
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.16'/></svg>");
   mix-blend-mode:multiply;
 }
-.app{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:22px 18px 40px}
+.app{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:22px 18px 40px}
+@media (min-width:1100px){.app{max-width:720px;padding-top:34px}}
 .ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .ic.lg{width:22px;height:22px}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
@@ -156,8 +157,8 @@ body::after{
   letter-spacing:-.035em;position:relative;
 }
 .hero h2 mark{
-  background:linear-gradient(180deg,transparent 32%,rgba(247,214,128,.85) 32%,rgba(247,214,128,.85) 92%,transparent 92%);
-  color:inherit;padding:0 2px;border-radius:2px;
+  background:linear-gradient(180deg,transparent 34%,rgba(244,203,96,.92) 34%,rgba(244,203,96,.92) 94%,transparent 94%);
+  color:#241F19;padding:0 3px;border-radius:3px;
 }
 .hero-sub{margin:10px 0 0;font-size:12.5px;color:var(--ink-2);letter-spacing:-.02em}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:16px 0 0}
@@ -203,7 +204,7 @@ body::after{
 .map img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .map::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(90,66,34,.14) 100%);
+  background:radial-gradient(125% 95% at 50% 42%, transparent 66%, rgba(90,66,34,.09) 100%);
 }
 .pin{
   position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
@@ -578,7 +579,7 @@ body::after{
             본당<i class="pin-dot green"></i>
           </button>
 
-          <button class="pin" style="--x:83%;--y:31%;--tint:#E8E9F6;--tone:#6E77C9" data-goto="blog" aria-label="블로그·클립 열기">
+          <button class="pin" style="--x:80%;--y:35%;--tint:#E8E9F6;--tone:#6E77C9" data-goto="blog" aria-label="블로그·클립 열기">
             <span class="pin-ic"><svg class="ic"><use href="#i-monitor"/></svg></span>
             블로그·클립<i class="pin-dot amber"></i>
           </button>
@@ -611,7 +612,7 @@ body::after{
           <p class="mini-label"><svg class="ic" style="width:13px;height:13px;color:#C08A28"><use href="#i-sun"/></svg>천안 날씨</p>
           <p class="mini-big">맑음 <span class="deg">2°~16°</span></p>
           <p class="mini-foot">미세먼지 좋음 · 초미세먼지 좋음</p>
-          <p class="attr"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a><a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a></p>
+          <p class="attr"><a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Weather (Apple)</a><a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea</a></p>
         </article>
         <article class="card mini">
           <p class="mini-label"><svg class="ic" style="width:13px;height:13px;color:#B5842B"><use href="#i-moon"/></svg>음력</p>
@@ -667,11 +668,11 @@ body::after{
       <article class="card">
         <div class="cardhead"><h3>최근 발행</h3><span class="hint">5편</span></div>
         <ul class="rows">
-          <li><span class="row-date">11/30</span><span class="row-main">아산 온천 3곳</span><span class="pill">발행</span></li>
-          <li><span class="row-date">11/29</span><span class="row-main">12월 연말정산·난방비</span><span class="pill">발행</span></li>
-          <li><span class="row-date">11/29</span><span class="row-main">12월 손없는날</span><span class="pill">발행</span></li>
-          <li><span class="row-date">11/29</span><span class="row-main">공주 중악단</span><span class="pill">발행</span></li>
-          <li><span class="row-date">11/29</span><span class="row-main">의령 솥바위</span><span class="pill">발행</span></li>
+          <li><span class="row-date">11/30</span><span class="row-main">아산 온천 3곳</span><span class="pill">오늘</span></li>
+          <li><span class="row-date">11/29</span><span class="row-main">12월 연말정산·난방비</span><span class="row-side">발행</span></li>
+          <li><span class="row-date">11/29</span><span class="row-main">12월 손없는날</span><span class="row-side">발행</span></li>
+          <li><span class="row-date">11/29</span><span class="row-main">공주 중악단</span><span class="row-side">발행</span></li>
+          <li><span class="row-date">11/29</span><span class="row-main">의령 솥바위</span><span class="row-side">발행</span></li>
         </ul>
       </article>
 
@@ -999,6 +1000,9 @@ body::after{
   var memo = $("#memo"), memoSaved = $("#memoSaved"), memoTimer;
   if(memo){
     memo.value = store.memo || "";
+    var autosize = function(){ memo.style.height = "auto"; memo.style.height = Math.max(118, memo.scrollHeight + 4) + "px"; };
+    memo.addEventListener("input", autosize);
+    setTimeout(autosize, 60);
     memo.addEventListener("input", function(){
       store.memo = memo.value;
       if(memoSaved){ memoSaved.classList.remove("on"); }
@@ -1120,7 +1124,7 @@ body::after{
     if(best){
       var dm = Math.round((best.when - n)/60000);
       var rel = dm >= 1440 ? Math.round(dm/1440) + "일 후" : (dm >= 60 ? Math.floor(dm/60) + "시간 " + (dm%60) + "분 후" : dm + "분 후");
-      nextEl.textContent = "다음은 " + best.when.getMonth()+1 + "/" + best.when.getDate() + " " + (best.when.getDay()===1?"월":best.when.getDay()===3?"수":best.when.getDay()===5?"금":"") + " " +
+      nextEl.textContent = "다음은 " + (best.when.getMonth()+1) + "/" + best.when.getDate() + " " + (best.when.getDay()===1?"월":best.when.getDay()===3?"수":best.when.getDay()===5?"금":"") + " " +
         String(best.when.getHours()).padStart(2,"0") + ":" + String(best.when.getMinutes()).padStart(2,"0") + " · " + best.label + " (" + rel + ")";
     }
   }
