@@ -1382,7 +1382,7 @@
       var now = kstNow();
       lastKstKey = now.y + '-' + now.m + '-' + now.d;
       $('todayDate').textContent = now.y + '년 ' + now.m + '월 ' + now.d + '일 · ' + WEEK[now.wd] + '요일';
-      $('todayZodiac').textContent = res.zodiac + ' · ' + res.ageYear + '년생';
+      $('todayZodiac').textContent = res.zodiac + ' · ' + res.input.y + '년생';
       var zi = res.pillar.bi;
       var seed = now.y * 10000 + now.m * 100 + now.d;
       $('todayLine').textContent = DAILY[(seed + zi * 7) % DAILY.length];

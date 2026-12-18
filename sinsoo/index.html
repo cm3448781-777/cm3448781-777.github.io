@@ -185,7 +185,7 @@
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
       outline: none;
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
     }
     .fcard-inner {
       position: relative;
@@ -198,9 +198,9 @@
     .fcard.flipped .fcard-inner { transform: rotateY(180deg); }
     .fcard:focus-visible .fcard-back { box-shadow: 0 0 0 2px var(--gold-2), 0 6px 14px rgba(24, 17, 9, 0.25); }
     .fcard:active { transform: translateY(2px); }
-    .fcard.dim { opacity: 0.5; transform: scale(0.965); }
-    .fcard.picked { transform: translateY(-4px); }
-    .fcard.picked.dim { opacity: 1; transform: translateY(-4px) scale(1); }
+    .fcard.dim { filter: brightness(0.6); transform: scale(0.965); }
+    .fcard.picked { transform: translateY(-4px); filter: drop-shadow(0 7px 14px rgba(184, 146, 66, 0.3)); }
+    .fcard.picked.dim { filter: none; transform: translateY(-4px) scale(1); }
 
     .fcard-face {
       position: absolute;
